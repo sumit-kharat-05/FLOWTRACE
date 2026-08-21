@@ -1,3 +1,5 @@
+import React from "react";
+
 import CytoscapeComponent
   from "react-cytoscapejs";
 
@@ -19,11 +21,8 @@ function NetworkGraph({
 
 
   const elements = [
-
     ...graph.nodes,
-
     ...graph.edges
-
   ];
 
 
@@ -34,26 +33,19 @@ function NetworkGraph({
 
       style: {
 
-        label:
-          "data(label)",
+        label: "data(label)",
 
         width: 48,
-
         height: 48,
 
         "font-size": 11,
 
-        "text-valign":
-          "center",
+        "text-valign": "center",
+        "text-halign": "center",
 
-        "text-halign":
-          "center",
+        "background-color": "#2563eb",
 
-        "background-color":
-          "#2563eb",
-
-        color:
-          "#ffffff"
+        color: "#ffffff"
 
       }
 
@@ -61,17 +53,13 @@ function NetworkGraph({
 
 
     {
-
-      selector:
-        'node[risk >= 81]',
+      selector: 'node[risk >= 81]',
 
       style: {
 
-        "background-color":
-          "#dc2626",
+        "background-color": "#dc2626",
 
         width: 65,
-
         height: 65
 
       }
@@ -80,14 +68,11 @@ function NetworkGraph({
 
 
     {
-
-      selector:
-        'node[risk >= 61][risk < 81]',
+      selector: 'node[risk >= 61][risk < 81]',
 
       style: {
 
-        "background-color":
-          "#f97316"
+        "background-color": "#f97316"
 
       }
 
@@ -95,14 +80,11 @@ function NetworkGraph({
 
 
     {
-
-      selector:
-        'node[risk >= 31][risk < 61]',
+      selector: 'node[risk >= 31][risk < 61]',
 
       style: {
 
-        "background-color":
-          "#eab308"
+        "background-color": "#eab308"
 
       }
 
@@ -110,24 +92,19 @@ function NetworkGraph({
 
 
     {
-
       selector: "edge",
 
       style: {
 
         width: 2,
 
-        "line-color":
-          "#64748b",
+        "line-color": "#64748b",
 
-        "target-arrow-color":
-          "#64748b",
+        "target-arrow-color": "#64748b",
 
-        "target-arrow-shape":
-          "triangle",
+        "target-arrow-shape": "triangle",
 
-        "curve-style":
-          "bezier"
+        "curve-style": "bezier"
 
       }
 

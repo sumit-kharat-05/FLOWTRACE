@@ -1,21 +1,14 @@
-import StatCard
-  from "../components/StatCard";
+import React from "react";
 
-import RiskTable
-  from "../components/RiskTable";
-
-import NetworkGraph
-  from "../components/NetworkGraph";
+import StatCard from "../components/StatCard";
+import RiskTable from "../components/RiskTable";
+import NetworkGraph from "../components/NetworkGraph";
 
 
-function Dashboard({
-  result
-}) {
+function Dashboard({ result }) {
 
   if (!result) {
-
     return (
-
       <section className="panel">
 
         <h2>
@@ -23,62 +16,87 @@ function Dashboard({
         </h2>
 
         <p>
-          Upload a transaction
-          statement to begin analysis.
+          Upload a transaction statement to begin analysis.
         </p>
 
       </section>
-
     );
-
   }
 
 
-  return (
+  const summary = result.summary || {};
 
+  const transactions =
+    summary.transactions ?? 0;
+
+  const accounts =
+    summary.accounts ?? 0;
+
+  const suspiciousAccounts =
+    summary.suspicious_accounts ?? 0;
+
+  const suspiciousNetworks =
+    summary.suspicious_networks ?? 0;
+
+
+  const graph =
+    result.graph || {
+      nodes: [],
+      edges: []
+    };
+
+
+  const accountList =
+    Array.isArray(result.accounts)
+      ? result.accounts
+      : [];
+
+
+  const networkList =
+    Array.isArray(result.networks)
+      ? result.networks
+      : [];
+
+
+  console.log(
+    "FlowTrace analysis result:",
+    result
+  );
+
+
+  return (
     <>
+
+      {/* Statistics */}
 
       <section className="stats">
 
         <StatCard
           title="Transactions"
-          value={
-            result.summary
-              .transactions
-          }
+          value={transactions}
         />
-
 
         <StatCard
           title="Accounts"
-          value={
-            result.summary
-              .accounts
-          }
+          value={accounts}
         />
-
 
         <StatCard
           title="Suspicious Accounts"
-          value={
-            result.summary
-              .suspicious_accounts
-          }
+          value={suspiciousAccounts}
           type="danger"
         />
 
-
         <StatCard
           title="Suspicious Networks"
-          value={
-            result.summary
-              .suspicious_networks
-          }
+          value={suspiciousNetworks}
           type="warning"
         />
 
       </section>
 
+
+      {/* Transaction Network */}
 
       <section className="panel">
 
@@ -87,6 +105,7 @@ function Dashboard({
           <h2>
             Transaction Network
           </h2>
+
 
           <div className="legend">
 
@@ -112,13 +131,13 @@ function Dashboard({
 
 
         <NetworkGraph
-          graph={
-            result.graph
-          }
+          graph={graph}
         />
 
       </section>
 
+
+      {/* Suspicious Accounts */}
 
       <section className="panel">
 
@@ -128,13 +147,13 @@ function Dashboard({
 
 
         <RiskTable
-          accounts={
-            result.accounts
-          }
+          accounts={accountList}
         />
 
       </section>
 
+
+      {/* Suspicious Networks */}
 
       <section className="panel">
 
@@ -143,22 +162,21 @@ function Dashboard({
         </h2>
 
 
-        {result.networks.length === 0 ? (
+        {networkList.length === 0 ? (
 
           <p>
-            No connected high-risk
-            network detected.
+            No connected high-risk network detected.
           </p>
 
         ) : (
 
-          result.networks.map(
-            network => (
+          networkList.map(
+            (network, index) => (
 
               <div
                 className="network-card"
                 key={
-                  network.network_id
+                  network.network_id ?? index
                 }
               >
 
@@ -167,17 +185,25 @@ function Dashboard({
                   <strong>
                     Network #
                     {
-                      network.network_id
+                      network.network_id ??
+                      index + 1
                     }
                   </strong>
 
+
                   <p>
                     Members:{" "}
+
                     {
-                      network.members.join(
-                        " → "
+                      Array.isArray(
+                        network.members
                       )
+                        ? network.members.join(
+                            " → "
+                          )
+                        : "N/A"
                     }
+
                   </p>
 
                 </div>
@@ -186,8 +212,9 @@ function Dashboard({
                 <strong>
                   Risk:{" "}
                   {
-                    network.risk_score
-                  }/100
+                    network.risk_score ?? 0
+                  }
+                  /100
                 </strong>
 
               </div>
@@ -200,9 +227,7 @@ function Dashboard({
       </section>
 
     </>
-
   );
-
 }
 
 

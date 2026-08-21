@@ -1,30 +1,15 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
-import {
-  analyzeStatement
-} from "../services/api";
+import { analyzeStatement } from "../services/api";
 
 
-function Upload({
-  onAnalysis
-}) {
+function Upload({ onAnalysis }) {
 
-  const [
-    file,
-    setFile
-  ] = useState(null);
+  const [file, setFile] = useState(null);
 
+  const [loading, setLoading] = useState(false);
 
-  const [
-    loading,
-    setLoading
-  ] = useState(false);
-
-
-  const [
-    error,
-    setError
-  ] = useState("");
+  const [error, setError] = useState("");
 
 
   async function analyze() {
@@ -36,7 +21,6 @@ function Upload({
       );
 
       return;
-
     }
 
 
@@ -47,11 +31,7 @@ function Upload({
       setLoading(true);
 
 
-      const result =
-        await analyzeStatement(
-          file
-        );
-
+      const result = await analyzeStatement(file);
 
       onAnalysis(result);
 
@@ -59,12 +39,10 @@ function Upload({
     } catch (error) {
 
       setError(
-        error.response
-          ?.data
-          ?.detail
-        ||
+        error.response?.data?.detail ||
         "Analysis failed."
       );
+
 
     } finally {
 
@@ -91,18 +69,12 @@ function Upload({
 
 
       <input
-
         type="file"
-
         accept=".csv,.xlsx"
-
-        onChange={
-          event =>
-            setFile(
-              event.target.files[0]
-            )
-        }
-
+        onChange={(event) => {
+          setFile(event.target.files[0]);
+          setError("");
+        }}
       />
 
 
@@ -121,9 +93,7 @@ function Upload({
       {error && (
 
         <div className="error">
-
           {error}
-
         </div>
 
       )}
